@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="calculator" id="calc">
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+        <button class="clear">C</button>
+        <button>%</button>
+        <button>/</button>
+        <button class="operator">*</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">-</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="operator">+</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>=</button>
+
+        <button>0</button>
+        <button>.</button>
+        <button class="equal">Calcular</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById("display");
+const buttons = document.querySelectorAll("button");
+const calc = document.getElementById("calc");
+
+// Animación entrada
+window.onload = () => {
+    calc.classList.add("show");
+};
+
+// Lógica calculadora
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        const value = btn.textContent;
+
+        if (value === "C") {
+            display.textContent = "0";
+        } 
+        else if (value === "=" || value === "Calcular") {
+            try {
+                display.textContent = eval(display.textContent);
+                animateDisplay();
+            } catch {
+                display.textContent = "Error";
+                setTimeout(() => display.textContent = "0", 1000);
+            }
+        } 
+        else {
+            if (display.textContent === "0") {
+                display.textContent = value;
+            } else {
+                display.textContent += value;
+            }
+        }
+    });
+});
+
+// Animación cuando calcula
+function animateDisplay() {
+    display.style.transform = "scale(1.2)";
+    display.style.transition = "0.2s";
+    setTimeout(() => {
+        display.style.transform = "scale(1)";
+    }, 200);
+}
+</script>
+</body>
+</html>
